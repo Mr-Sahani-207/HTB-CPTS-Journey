@@ -36,7 +36,7 @@ This repo contains my personal study notes and command cheat-sheets from the **C
 | 06 | Network Enumeration with Nmap | Up next | - |
 | 07 | Footprinting | Pending | - |
 | 08 | Information Gathering - Web Edition | Pending | - |
-| 09 | Vulnerability Assessment | Pending | - |
+| 09 | Vulnerability Assessment | Done | [Notes](./09_Vulnerability_Assessment) |
 | 10 | File Transfers | Pending | - |
 | 11 | Shells & Payloads | Pending | - |
 | 12 | Using the Metasploit Framework | Pending | - |
