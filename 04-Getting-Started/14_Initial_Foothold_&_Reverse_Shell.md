@@ -3,6 +3,7 @@
 ## 1. Vulnerability Overview
 
 * **Objective:** Leverage administrative dashboard access to achieve Remote Code Execution (RCE) and establish an interactive reverse shell.
+
 * **Root Cause:** The **My image** plugin in **Nibbleblog v4.0.3** fails to validate file extensions or MIME content types on upload, allowing an authenticated attacker to upload an executable `.php` script instead of an image file.
 
 ---
