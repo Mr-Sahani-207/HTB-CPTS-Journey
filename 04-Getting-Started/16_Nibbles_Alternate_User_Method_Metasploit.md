@@ -68,4 +68,4 @@ Output showing `uid=1001(nibbler)` confirms shell access on the target host.
 
 ## Key Takeaway
 
-Both the manual exploitation workflow and the Metasploit module abuse the **exact same underlying flaw**—Metasploit simply accelerates the process through automation. Mastering the manual approach first is essential (especially for certification exams that restrict automated exploitation tools), while Metasploit provides speed and efficiency during real-world penetration tests.
+Both the manual exploitation workflow and the Metasploits module abuse the **exact same underlying flaw**—Metasploit simply accelerates the process through automation. Mastering the manual approach first is essential (especially for certification exams that restrict automated exploitation tools), while Metasploit provides speed and efficiency during real-world penetration tests.
