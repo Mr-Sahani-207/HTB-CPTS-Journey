@@ -3,6 +3,7 @@
 Banner grabbing is performed to extract software names and exact version details across network services (such as HTTP, FTP, SSH, and SMTP) using standard networking and reconnaissance utilities:
 
 ### 1. `curl` (HTTP / Web Services)
+
 The most common and lightweight command-line utility for inspecting HTTP response headers from web servers.
 * **Purpose:** Retrieving the `Server` header (e.g., `Server: Apache/2.4.18`), backend runtime headers (`X-Powered-By`), and session cookies.
 * **Syntax:**
