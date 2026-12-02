@@ -1,4 +1,4 @@
-# 4. Network Ports & High-Yield Protocols
+# 4. Network Ports & High-used Protocols
 
 In networking, a **Port** is a virtual or logical endpoint (entry point) that determines which specific software or application on a computer should receive incoming network traffic.
 
