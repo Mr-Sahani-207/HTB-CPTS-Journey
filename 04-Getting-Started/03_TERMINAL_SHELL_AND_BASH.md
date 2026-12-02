@@ -27,7 +27,7 @@
 
 ---
 
-## Part 2: Three Main Types of Shell Connections
+## Part 2: There are Three Main Types of Shell Connections
 
 ### 1. Bind Shell (Target Listens for Incoming Connections)
 * **Concept:** The target machine opens a listening port (e.g., port `4444`) and waits for an incoming connection. The attacker connects from their machine (e.g., Kali Linux) to the target's IP address and open port to gain command-line access.
