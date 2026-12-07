@@ -60,7 +60,7 @@ Send `upload_win.zip` from Kali (`/home/kali/Pictures`) to the target Windows ma
 #### Step 2: Connect to Windows via RDP (On Kali Linux)
 Open a new terminal tab on Kali and connect to the Windows machine using `xfreerdp`:
 ```bash
-xfreerdp /v:<TARGET_IP> /u:htb-student /p:'HTB_@cademy_stdnt!' /cert:ignore /bpp:16 -wallpaper -themes /size:1280x720 -grab-keyboard
+xfreerdp /v:<TARGET_IP> /u:'user' /p:'password' /cert:ignore /bpp:16 -wallpaper -themes /size:1280x720 -grab-keyboard
 ```
 
 #### Step 3: Copy File, Unzip & Get Hash (On Target Windows PowerShell)
