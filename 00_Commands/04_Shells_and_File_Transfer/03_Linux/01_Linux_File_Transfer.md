@@ -114,8 +114,14 @@ cat <FILE_NAME> | base64 -w 0; echo
 ~~~bash
 echo -n '<BASE64_STRING>' | base64 -d > <OUTPUT_FILE_NAME>
 md5sum <OUTPUT_FILE_NAME>
-~~~
 
+~~~
+### Extract `.zip` File Without `unzip` Installed
+**How to Use:** If `unzip` is missing on a target Linux machine, use Python's built-in `zipfile` module to extract archives.
+
+~~~bash
+python3 -m zipfile -e <ARCHIVE_NAME>.zip .
+~~~
 ---
 
 ### B. Web Downloads (`wget` & `cURL`)
