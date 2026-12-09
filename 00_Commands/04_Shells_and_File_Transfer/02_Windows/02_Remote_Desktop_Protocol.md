@@ -30,7 +30,7 @@ xfreerdp /v:<TARGET_IP> /u:<USERNAME> /p:'<PASSWORD>' /drive:<SHARE_NAME>,<LOCAL
 
 **Lab Example:**
 ```bash
-xfreerdp /v:10.129.201.55 /u:htb-student /p:'HTB_@cademy_stdnt!' /drive:KaliShare,/home/kali/Pictures /cert:ignore -grab-keyboard /dynamic-resolution
+xfreerdp /v:10.129.201.55 /u:Arun /p:'Arun@123' /drive:KaliShare,/home/kali/Pictures /cert:ignore -grab-keyboard /dynamic-resolution
 ```
 
 ### 3. Alternative Tool (`rdesktop`)
@@ -42,7 +42,7 @@ rdesktop -u <USERNAME> -p '<PASSWORD>' -r disk:<SHARE_NAME>=<LOCAL_PATH> <TARGET
 
 **Example:**
 ```bash
-rdesktop -u htb-student -p 'HTB_@cademy_stdnt!' -r disk:KaliShare=/home/kali/Pictures 10.129.201.55
+rdesktop -u Arun -p 'Arun@123' -r disk:KaliShare=/home/kali/Pictures 10.129.201.55
 ```
 
 ### 4. How to Access Your Shared Folder on Windows
