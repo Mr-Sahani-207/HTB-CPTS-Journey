@@ -7,6 +7,14 @@
 > - `<LOCAL_FILE>`: File path or output name on the target Linux machine (e.g., `/etc/passwd` or `LinEnum.sh`).
 
 ---
+## 0. Pre-Check: Find Installed Languages on Target
+**How to Use:** Run this command on the target Linux machine first when `wget` or `curl` is missing or blocked, so you know which language one-liner to use:
+
+~~~bash
+which python3 python php ruby perl
+~~~
+
+---
 
 ## 1. Python (Download & Upload)
 
