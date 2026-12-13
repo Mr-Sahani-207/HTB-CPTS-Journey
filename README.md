@@ -29,7 +29,7 @@ This repo contains my personal study notes and command cheat-sheets from the **C
 | # | Module | Status | Notes |
 | :--- | :--- | :--- | :--- |
 | 01 | Intro To Academy | Done | [Notes](./01-Intro-To-Academy/README.md) |
-| 02 | Linux Fundamentals | Done | [Notes](./02-Linux-Fundamental/README.md) |
+| 02 | Linux Fundamentals | Done | [Notes](./02-Linux-Fundamental) |
 | 03 | Introduction To Networking | Done | [Notes](./03-Introduction-To-Networking/README.md) |
 | 04 | Getting Started | Done | [Notes](./04-Getting-Started) |
 | 05 | Penetration Testing Process | Done | [Notes](./Penetration_Testing_Process) |
