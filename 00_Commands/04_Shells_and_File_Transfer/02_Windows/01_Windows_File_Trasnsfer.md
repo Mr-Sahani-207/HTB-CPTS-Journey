@@ -43,8 +43,9 @@ cd /tmp
 
 ### 5. Check Which Transfer Tools Exist on Victim
 **Victim (Windows):**
-```cmd
-where powershell certutil curl bitsadmin ftp
+``` cmd
+Get-Command powershell, certutil, curl, bitsadmin, ftp -ErrorAction SilentlyContinue
+
 ```
 
 **Victim (Linux):**
