@@ -37,3 +37,13 @@ Every CLI session is made up of **three main parts**:
   env | grep SHELL
   echo $0
   ```
+
+---
+
+### 5. Quick Way to Check PowerShell Version & Edition
+* **Check PowerShell version, edition, and host OS (`$PSVersionTable`):**
+  ```powershell
+  $PSVersionTable
+  ```
+  * **`PSEdition: Core`** $\rightarrow$ Cross-platform PowerShell 7+ (runs on Linux, macOS, and Windows).
+  * **`PSEdition: Desktop`** $\rightarrow$ Classic Windows PowerShell 5.1 (built into Windows).
