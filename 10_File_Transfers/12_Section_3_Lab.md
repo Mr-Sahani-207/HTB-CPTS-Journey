@@ -15,11 +15,11 @@ Fetch and read `flag.txt` hosted on the target machine's web server from the att
 ### Step-by-Step Execution
 1. **Fetch the file and view HTTP response headers + content using `cURL` (`-i` includes headers):**
    ```bash
-   curl -i http://10.129.10.25/flag.txt
+   curl -i http://<Target-IP>/flag.txt
    ```
 2. **Alternative Method (Download/Read using Python 3 `urllib.request`):**
    ```bash
-   python3 -c 'import urllib.request; print(urllib.request.urlopen("http://10.129.10.25/flag.txt").read().decode())'
+   python3 -c 'import urllib.request; print(urllib.request.urlopen("http://<Target-IP>/flag.txt").read().decode())'
    ```
 3. **Result:** Successfully retrieved and read the contents of `flag.txt` over HTTP.
 
@@ -38,7 +38,7 @@ Transfer `upload_nix.zip` from the attack host to the target Linux machine using
    ```
 2. **Connect to the target Linux machine via SSH:**
    ```bash
-   ssh target_user@10.129.10.25
+   ssh target_user@<Target-IP>
    ```
 3. **Decode the Base64 string back into `upload_nix.zip` and verify MD5 hash on Target:**
    ```bash
