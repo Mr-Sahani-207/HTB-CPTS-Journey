@@ -1,75 +1,41 @@
-# Hack The Box — Starting Point: Fawn (Write-up)
+# 🛡️ VAPT Report — Fawn (Anonymous FTP Misconfiguration)
 
-- **Target Name:** Fawn
-- **Platform:** Hack The Box (Starting Point — Tier 0)
-- **OS:** Linux (Ubuntu)
-- **Difficulty:** Very Easy
-- **Vulnerability:** Anonymous FTP Login Misconfiguration
+**Target Host:** `10.129.127.22` (Fawn)  
+**Operating System:** Linux (Ubuntu)  
+**Vulnerability:** Anonymous FTP Login Enabled  
+**Severity:** Medium / High (CVSS: 7.5)  
+**Status:** Open  
 
 ---
 
 ## 1. Executive Summary
-During the security assessment of the target machine **Fawn**, an exposed **FTP (File Transfer Protocol)** service (`vsftpd 3.0.3`) was identified running on TCP port `21`. Further enumeration revealed that **Anonymous FTP authentication** was enabled, allowing unauthorized access to retrieve sensitive files (`flag.txt`) without valid credentials.
+During the security test on `10.129.127.22`, a file transfer service called **FTP (`vsftpd 3.0.3` on TCP port 21)** was found open. The server allowed **anonymous login**, meaning anyone could connect without a valid username or password and download sensitive files (`flag.txt`).
 
 ---
 
-## 2. Reconnaissance & Enumeration
+## 2. Technical Finding Details
 
-### Step 1: Connectivity Verification
-Verified active VPN tunnel connectivity to the target IP (`10.129.127.22`):
-```bash
-ping -c 3 10.129.127.22
-```
-
-### Step 2: Port & Service Scanning (Nmap)
-Performed a service version and default script scan using Nmap:
-```bash
-nmap -sV -sC 10.129.127.22
-```
-
-**Scan Results:**
-| Port | State | Service | Version |
-| :--- | :--- | :--- | :--- |
-| 21/tcp | open | ftp | vsftpd 3.0.3 |
+* **Affected Service:** FTP (`vsftpd 3.0.3`)
+* **Affected Port:** `21/tcp`
+* **Risk Level:** Medium / High
+* **Root Cause:** Anonymous login is enabled in the FTP configuration, allowing unauthenticated users to browse and download files.
 
 ---
 
-## 3. Exploitation
-
-Since **FTP** on port `21` often permits unauthenticated access when misconfigured, connected to the FTP server using the `anonymous` user (or retrieved the file directly via `curl` over FTP):
-
-### Method 1: Interactive FTP Client
-```bash
-ftp 10.129.127.22
-```
-- **Username:** `anonymous`
-- **Password:** *(Blank / Enter)*
-- **Server Response:** `230 Login successful.`
-
-Listed directory contents and downloaded the flag:
-```text
-ls
-get flag.txt
-bye
-```
-
-### Method 2: Non-Interactive Retrieval via `curl`
-```bash
-curl ftp://anonymous:@10.129.127.22/flag.txt -o flag.txt && cat flag.txt
-```
+## 3. Impact
+Because anonymous access is allowed over plaintext FTP, any attacker on the network can:
+* Access and download sensitive or internal files without needing credentials.
+* Discover backup files, config data, or passwords stored on the FTP share.
+* Capture usernames, passwords, and file contents in plain text if someone logs in normally, because FTP does not encrypt traffic.
 
 ---
 
-## 4. Post-Exploitation (Flag Retrieval)
-Read the downloaded `flag.txt` file on the local machine:
-```bash
-cat flag.txt
-```
-- **Root Flag:** `<REDACTED>`
+## 4. Proof of Concept (PoC)
+A scan of the target machine showed that **FTP (`vsftpd 3.0.3` on port 21)** was open. Connecting to the server using the `anonymous` username with a blank password immediately granted access (`230 Login successful`). Once inside, it was possible to list the directory contents and download the restricted `flag.txt` file without any authentication.
 
 ---
 
-## 5. Remediation & Security Recommendations
-1. **Disable Anonymous FTP Access:** Set `anonymous_enable=NO` inside `/etc/vsftpd.conf` and restart the `vsftpd` service.
-2. **Migrate to SFTP:** Replace plaintext FTP (port 21) with encrypted **SFTP** over SSH (port 22) to protect credentials and file transfers in transit.
-3. **Restrict Network Exposure:** Use firewall rules to limit file transfer access strictly to authorized IP addresses.
+## 5. Remediation (How to Fix)
+1. **Disable Anonymous FTP Login:** Open `/etc/vsftpd.conf`, set `anonymous_enable=NO`, and restart the `vsftpd` service.
+2. **Use SFTP Instead of FTP:** Replace unencrypted FTP (port 21) with encrypted **SFTP over SSH (port 22)** to protect logins and files in transit.
+3. **Restrict Access:** Use firewall rules to allow file transfer connections only from trusted IP addresses.
