@@ -1,57 +1,43 @@
-# Hack The Box — Dancing (Starting Point | Tier 0)
+# 🛡️ VAPT Report — Dancing (Unauthenticated SMB Share Access)
 
-> **Platform:** Hack The Box  
-> **OS:** Windows  
-> **Difficulty:** Very Easy  
-> **Author:** Satish Sahani (`Mr-Sahani-207`)
+**Target Host:** `<TARGET_IP>` (Dancing)  
+**Operating System:** Windows  
+**Vulnerability:** Anonymous / Guest Access Enabled on Custom SMB Share  
+**Severity:** High (CVSS: 7.5)  
+**Status:** Open  
 
----
-
-## Overview
-
-**Dancing** is an Active Starting Point machine on Hack The Box. In this box, I practiced basic network scanning and checked how file shares work on a Windows system. I found a custom shared folder that allowed login without a password and retrieved the target flag. *(All task answers, ports, share names, and flags are hidden to follow HTB rules for Active machines).*
+*(Note: Specific port numbers, share names, and flag values are redacted to follow HTB rules for Active machines.)*
 
 ---
 
-## Step 1: Scanning the Target
-
-First, I ran an Nmap scan on the target IP to see what ports and services were open:
-```bash
-nmap -sC -sV -oN initial_scan.txt <TARGET_IP>
-```
-* **Result:** Found an open file-sharing port (`[REDACTED]`).
+## 1. Executive Summary
+During the security test on the target Windows machine (`Dancing`), a custom network file share was found open without requiring a password. Because anonymous/guest access was enabled, anyone on the network could connect to the share, browse folders, and download sensitive files.
 
 ---
 
-## Step 2: Checking Shared Folders
+## 2. Technical Finding Details
 
-Next, I used `smbclient` with `-N` (no password) to list all the shared folders available on the machine:
-```bash
-smbclient -N -L //<TARGET_IP>/
-```
-* **What I found:** Apart from the default system shares, there was one custom folder (`[REDACTED]`) created by the admin.
-
----
-
-## Step 3: Getting the Flag
-
-I connected to that custom folder without a password:
-```bash
-smbclient -N //<TARGET_IP>/<CUSTOM_SHARE>
-```
-
-Once inside, I checked the folders and downloaded the flag file to my Kali machine:
-```text
-smb: \> ls
-smb: \> cd <FOLDER_NAME>
-smb: \<FOLDER_NAME>\> ls
-smb: \<FOLDER_NAME>\> get <FLAG_FILE>
-smb: \<FOLDER_NAME>\> exit
-```
+* **Affected Service:** SMB (Windows File Sharing)
+* **Affected Port:** `[REDACTED]`
+* **Risk Level:** High
+* **Root Cause:** Guest/anonymous authentication is allowed on a custom admin-created shared folder, bypassing username and password checks.
 
 ---
 
-## What I Learned
+## 3. Impact
+Because the shared folder does not require login credentials, any attacker on the network can:
+* Browse internal folders and view sensitive company or user files.
+* Download confidential data, backups, or credentials stored in the share.
+* Use leaked information from the files to attack other accounts or systems on the network.
 
-* Shared folders without password protection can leak sensitive files to anyone on the network.
-* Admins should always disable guest/anonymous access and set proper user permissions on shared folders.
+---
+
+## 4. Proof of Concept (PoC)
+A scan of the target machine revealed an open Windows file-sharing port. By listing the available network shares without a password, a custom shared folder was discovered alongside the default system shares. Connecting directly to this folder using anonymous access allowed browsing its subdirectories and downloading the restricted flag file to the local machine without any authentication.
+
+---
+
+## 5. Remediation (How to Fix)
+1. **Disable Anonymous/Guest Access:** Turn off guest and null-session logins on all SMB shares so users must enter valid credentials.
+2. **Set Proper Permissions:** Restrict folder access strictly to authorized users and apply the principle of least privilege (read-only where possible).
+3. **Restrict Network Exposure:** Use firewall rules to block external access to SMB ports and allow connections only from trusted internal IP addresses.
