@@ -39,8 +39,8 @@ This repo contains my personal study notes and command cheat-sheets from the **C
 | 09 | Vulnerability Assessment | Done | [Notes](./09_Vulnerability_Assessment) |
 | 10 | File Transfers | Done | [Notes](./10_File_Transfers) |
 | 11 | Shells & Payloads | Done | [Notes](./11_Shells_&_Payloads) |
-| 12 | Using the Metasploit Framework | Ongoing | - |
-| 13 | Password Attacks | Pending | - |
+| 12 | Using the Metasploit Framework | Done | [Notes](./12_Using_the_Metasploit_Framework) |
+| 13 | Password Attacks | Ongoing | - |
 | 14 | Attacking Common Services | Pending | - |
 | 15 | Pivoting, Tunneling, and Port Forwarding | Pending | - |
 | 16 | Active Directory Enumeration & Attacks | Pending | - |
